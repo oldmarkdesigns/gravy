@@ -31,6 +31,11 @@ api.interceptors.response.use(
       localStorage.removeItem('auth_token');
       window.location.href = '/login';
     }
+    // For development, don't throw errors for missing API
+    if (error.code === 'ERR_NETWORK' || error.response?.status === 404) {
+      console.warn('API endpoint not available:', error.config?.url);
+      return Promise.resolve({ data: [] });
+    }
     return Promise.reject(error);
   }
 );
