@@ -1,0 +1,6 @@
+backend/
+infrastructure/
+docker-compose.yml
+*.md
+.env
+.git/
